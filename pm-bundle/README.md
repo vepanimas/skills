@@ -1,12 +1,15 @@
 # PM bundle
 
-40 skills for product work, from the first interview to the release notes, with one skill per job. The two story formats are the exception: use the one the request names.
+41 skills for product work, from the first interview to the release notes, with one skill per job. For stories, use whichever of the two formats the request names.
 
 Big skill catalogs overlap. Install two of them and the agent gets three ways to write a PRD and
 picks one at random. This bundle takes Paweł Huryn's [pm-skills](https://github.com/phuryn/pm-skills)
 as the default and adds Dean Peters' [Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills)
-only for jobs pm-skills doesn't cover. It adds `prd-review`, `learning-prompts`, and
-`product-mentor` from this repo and the official `youtrack-cli`.
+only for jobs pm-skills doesn't cover. It also includes Anthropic's `product-brainstorming`,
+three skills from this repo, and the official `youtrack-cli`.
+
+Use `product-mentor` when you want to develop your own judgment one question at a time.
+Use `product-brainstorming` when you want the agent to contribute ideas and challenge yours.
 
 ## Install
 
@@ -40,6 +43,7 @@ That writes `pm-bundle/dist/pm-bundle-claude-desktop.zip` and does not install a
 | Skill | Source | Use it for |
 |---|---|---|
 | `jobs-to-be-done` | Dean Peters | Jobs, pains, and gains |
+| `product-brainstorming` | Anthropic | Explore a problem together, generate alternatives, and challenge assumptions |
 | `opportunity-solution-tree` | Huryn | Outcome, opportunities, solutions, and experiments |
 | `interview-script` | Huryn | A JTBD interview script |
 | `summarize-interview` | Huryn | Turn a transcript into jobs, signals, and actions |
@@ -106,7 +110,7 @@ have nothing to analyze, and they shouldn't make numbers up.
 | Skill | Source | Use it for |
 |---|---|---|
 | `learning-prompts` | this repo | Choose a learning-material type or combination, or help choose one, and write the prompt |
-| `product-mentor` | this repo | Work through a real product decision with a mentor, one question at a time |
+| `product-mentor` | this repo | Work through a product decision, reflect on your reasoning, and practice on a new case |
 
 ## Add when the job shows up
 
@@ -126,6 +130,7 @@ Left out on purpose until there is a reason to add them:
 |---|---|---|
 | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | 31 | MIT |
 | [deanpeters/Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills) | 5 | CC BY-NC-SA 4.0 |
+| [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins/tree/main/product-management) | 1 | [Apache 2.0](https://github.com/anthropics/knowledge-work-plugins/blob/main/product-management/LICENSE) |
 | This repo | 3 | MIT |
 | [JetBrains/youtrack-cli](https://github.com/JetBrains/youtrack-cli) | 1 | See the repo |
 

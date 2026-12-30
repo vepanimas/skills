@@ -55,6 +55,7 @@ trap 'rm -rf "$tmp"' EXIT
 
 git clone --depth 1 https://github.com/deanpeters/Product-Manager-Skills.git "$tmp/dean"
 git clone --depth 1 https://github.com/phuryn/pm-skills.git "$tmp/huryn"
+git clone --depth 1 https://github.com/anthropics/knowledge-work-plugins.git "$tmp/anthropic"
 stage="$tmp/stage"
 mkdir -p "$stage"
 
@@ -68,6 +69,12 @@ done
 
 for name in "${huryn_skills[@]}"; do
   zip_skill "$name" "$(find_huryn_skill "$tmp/huryn" "$name")" "$stage" "$out_dir"
+done
+
+for name in "${anthropic_skills[@]}"; do
+  src="$tmp/anthropic/product-management/skills/$name"
+  cp "$tmp/anthropic/product-management/LICENSE" "$src/"
+  zip_skill "$name" "$src" "$stage" "$out_dir"
 done
 
 for name in "${repo_skills[@]}"; do

@@ -47,6 +47,10 @@ huryn_skills=(
   sql-queries
 )
 
+anthropic_skills=(
+  product-brainstorming
+)
+
 repo_skills=(
   prd-review
   learning-prompts

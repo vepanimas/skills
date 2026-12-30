@@ -7,29 +7,21 @@ set -euo pipefail
 
 source "$(cd "$(dirname "$0")" && pwd)/skills.sh"
 
-skill_args=()
-for name in "${dean_skills[@]}"; do
-  skill_args+=(--skill "$name")
-done
-npx --yes skills add deanpeters/Product-Manager-Skills -g -y \
-  "${agents[@]}" \
-  "${skill_args[@]}"
+install_skills() {
+  local repo="$1"
+  shift
+  local name
+  local skill_args=()
+  for name in "$@"; do
+    skill_args+=(--skill "$name")
+  done
+  npx --yes skills add "$repo" -g -y "${agents[@]}" "${skill_args[@]}"
+}
 
-skill_args=()
-for name in "${huryn_skills[@]}"; do
-  skill_args+=(--skill "$name")
-done
-npx --yes skills add phuryn/pm-skills -g -y \
-  "${agents[@]}" \
-  "${skill_args[@]}"
-
-skill_args=()
-for name in "${repo_skills[@]}"; do
-  skill_args+=(--skill "$name")
-done
-npx --yes skills add vepanimas/skills -g -y \
-  "${agents[@]}" \
-  "${skill_args[@]}"
+install_skills deanpeters/Product-Manager-Skills "${dean_skills[@]}"
+install_skills phuryn/pm-skills "${huryn_skills[@]}"
+install_skills anthropics/knowledge-work-plugins "${anthropic_skills[@]}"
+install_skills vepanimas/skills "${repo_skills[@]}"
 
 # The official YouTrack skill ships with the JetBrains youtrack CLI. It installs globally by default.
 if command -v youtrack >/dev/null; then
