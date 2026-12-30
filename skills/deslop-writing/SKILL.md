@@ -5,9 +5,9 @@ description: "Substantively rewrite an existing generic or AI-written profession
 
 # Deslop writing
 
-Revise professional prose that sounds generic or machine-produced. Earn the reader's attention by
-giving them clear value for the time they spend. This is a substantive rewrite: cut, reorder, and
-recast, unless the user forbids a kind of change.
+Revise professional prose that sounds generic or machine-produced. Cut, reorder, and recast as
+needed within the user's instructions. Keep distinctive phrasing, rhythm, humour, and opinions
+that carry the author's voice, even when you move a passage.
 
 Use `faithful-edit` when the user wants the smallest edit that preserves their wording, voice, and
 structure.
@@ -37,14 +37,13 @@ make the draft more interesting.
 - No content review of a product document. That is `prd-review`.
 - No manufactured central idea when the draft cannot support one.
 
-## Find the spine
+## Find the point
 
-Before rewriting, identify from the request and draft:
+Before rewriting, use the request and draft to answer these questions.
 
-- who the reader is and why they would care;
-- the concrete problem, question, or claim;
-- the one idea that should hold the piece together;
-- what the reader should understand, decide, or do by the end.
+- Who is the reader, what do they already know, and why would they care?
+- Which problem, question, or claim holds the piece together?
+- What should the reader understand, decide, or do by the end?
 
 Infer these when the evidence is strong. Ask only when ambiguity would materially change the
 message. If the draft has no defensible central idea or payoff, do not manufacture one: improve what
@@ -56,8 +55,12 @@ is supported and name the gap after the rewrite.
   throat-clearing, canned openings, and commentary about what the piece will discuss.
 - Make each paragraph advance the central idea. Cut detours, empty signposting, redundant summaries,
   and background the reader does not need. Do not repeat a point to make it sound important.
-- Replace vague abstractions, hype, and unsupported claims of importance with examples, evidence, or
-  consequences already in the source.
+- Test vague claims and hype. Could the sentence move unchanged into a draft about an unrelated
+  topic? If it adds nothing here, cut it or replace it with a specific example, mechanism, or
+  consequence from the source.
+- When a draft lists facts but leaves the reader to connect them, explain how they fit together
+  before trimming sentences. Keep the steps needed to understand the conclusion. If the link
+  itself is missing from the evidence, flag the gap instead of supplying a cause.
 - Cut generic transitions, unnecessary hedges, corporate language, artificial symmetry, forced
   contrasts, rule-of-three phrasing, uniformly shaped bullets, repeated sentence patterns, and
   fragments used for punch.
@@ -70,15 +73,35 @@ is supported and name the gap after the rewrite.
 - Do not edit from a blacklist of words. Formal, structured, or fluent writing can stay when it is
   precise. Generic thinking and unearned language cannot.
 
-This opening:
+## Examples
 
-> In today's rapidly evolving landscape, effective onboarding remains a key challenge. New hires wait
-> four days for repository access, and two of the last five left during that wait. This document will
-> explore several considerations.
+**Keep the author's voice and uncertainty.**
 
-becomes:
+> Our team is committed to continuous improvement. I'd bet on the cache. We saw fewer timeouts
+> after clearing it, though we also restarted the server.
 
-> New hires wait four days for repository access, and two of the last five left during that wait.
+Cut the generic opening. Keep the author's hunch and the detail that casts doubt on it.
+
+> I'd bet on the cache. We saw fewer timeouts after clearing it, though we also restarted the server.
+
+**Connect the facts.**
+
+> Our preview delivers a seamless editing experience. The preview reads the file on disk.
+> Unsaved edits live in memory. Users sometimes see old text in the preview.
+
+“The preview sometimes shows old text” is shorter but still leaves the reader guessing why.
+
+> The preview shows the last saved version because it reads the file on disk. Until you save,
+> your edits exist only in memory.
+
+## Check the rewrite
+
+- Read it with only the context the audience will have. For a standalone document, replace
+  unexplained shorthand and references to the chat with the necessary context from the source.
+  In a reply, skip background the reader already supplied.
+- Compare both ways. Did any material claim, condition, exception, or attribution disappear?
+  Is every new assertion supported? Check protected text exactly. Watch for permission becoming
+  automatic behavior, a plan becoming a promise, or a sequence of events becoming a cause.
 
 ## Output
 
