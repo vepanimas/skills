@@ -5,6 +5,19 @@ root="$(cd "$bundle_dir/.." && pwd)"
 
 agents=(--agent claude-code codex cursor junie pi opencode)
 
+# Both installers use the same reviewed revisions. Never fall back to a branch.
+skills_cli=skills@1.13.1
+dean_source=deanpeters/Product-Manager-Skills@476ae12917b8e77609eb956bcc2203a4e4ec857d
+huryn_source=phuryn/pm-skills@9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef
+anthropic_source=anthropics/knowledge-work-plugins@cda82fc853026cda5cfac488ea6d931cf5c89859
+
+for source_spec in "$dean_source" "$huryn_source" "$anthropic_source"; do
+  if [[ ! "$source_spec" =~ ^[a-zA-Z0-9._-]+/[a-zA-Z0-9._-]+@[0-9a-f]{40}$ ]]; then
+    echo "Expected owner/repo@full-commit for $source_spec" >&2
+    exit 1
+  fi
+done
+
 dean_skills=(
   jobs-to-be-done
   epic-hypothesis

@@ -50,12 +50,23 @@ find_huryn_skill() {
   dirname "${matches[0]}"
 }
 
+fetch_pinned() {
+  local repo="${1%@*}" commit="${1##*@}" dest="$2"
+  git init -q "$dest"
+  git -C "$dest" fetch --quiet --depth 1 --no-tags "https://github.com/$repo.git" "$commit"
+  if [[ "$(git -C "$dest" rev-parse FETCH_HEAD)" != "$commit" ]]; then
+    echo "Unexpected commit for $repo" >&2
+    exit 1
+  fi
+  git -C "$dest" checkout --quiet --detach FETCH_HEAD
+}
+
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
-git clone --depth 1 https://github.com/deanpeters/Product-Manager-Skills.git "$tmp/dean"
-git clone --depth 1 https://github.com/phuryn/pm-skills.git "$tmp/huryn"
-git clone --depth 1 https://github.com/anthropics/knowledge-work-plugins.git "$tmp/anthropic"
+fetch_pinned "$dean_source" "$tmp/dean"
+fetch_pinned "$huryn_source" "$tmp/huryn"
+fetch_pinned "$anthropic_source" "$tmp/anthropic"
 stage="$tmp/stage"
 mkdir -p "$stage"
 

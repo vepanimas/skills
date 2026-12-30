@@ -19,11 +19,13 @@ git clone https://github.com/vepanimas/skills.git
 ```
 
 The script installs every skill at user level for Claude Code, Codex, Cursor, Junie, Pi, and
-OpenCode. Run it again to update. It fetches skills from GitHub, not from your clone, so changes to
-skills in this repo reach the bundle only after you push them.
+OpenCode. It fetches this repo's three skills from GitHub after you push them. Both scripts fetch
+the 37 skills from Peters, Huryn, and Anthropic at the exact commits in [skills.sh](skills.sh).
+Running the installer again applies the pins in your checkout. Pull this repo first to get newer pins.
 
 `youtrack-cli` ships with JetBrains' [`youtrack` CLI](https://github.com/JetBrains/youtrack-cli)
-and is installed for Claude Code only. Without the CLI, the script skips it and says so:
+and is installed for Claude Code only. Its instructions follow the locally installed CLI version.
+Without the CLI, the script skips it and says so:
 
 ```bash
 brew install jetbrains/utils/youtrack
@@ -123,6 +125,13 @@ Left out on purpose until there is a reason to add them:
 - **SaaS finance:** Dean Peters `business-health-diagnostic` and `feature-investment-advisor`.
 - **An AI-built product you are accountable for:** Huryn `shipping-artifacts` and `intended-vs-implemented`, plus Dean Peters `context-engineering-advisor`.
 - **A product you may retire:** Dean Peters `lifecycle-play-advisor`, then the EOL chain.
+
+## Updating pinned versions
+
+Review upstream changes to the selected skills, including their scripts and references. In
+[`skills.sh`](skills.sh), replace the relevant commit with its full 40-character ID. The same
+file pins the npm `skills` CLI by version. Test both scripts before publishing a change.
+If a pinned commit is unavailable, the scripts stop. They never retry at the latest revision.
 
 ## Sources and licenses
 

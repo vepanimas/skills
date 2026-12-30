@@ -15,12 +15,12 @@ install_skills() {
   for name in "$@"; do
     skill_args+=(--skill "$name")
   done
-  npx --yes skills add "$repo" -g -y "${agents[@]}" "${skill_args[@]}"
+  npx --yes "$skills_cli" add "$repo" -g -y "${agents[@]}" "${skill_args[@]}"
 }
 
-install_skills deanpeters/Product-Manager-Skills "${dean_skills[@]}"
-install_skills phuryn/pm-skills "${huryn_skills[@]}"
-install_skills anthropics/knowledge-work-plugins "${anthropic_skills[@]}"
+install_skills "$dean_source" "${dean_skills[@]}"
+install_skills "$huryn_source" "${huryn_skills[@]}"
+install_skills "$anthropic_source" "${anthropic_skills[@]}"
 install_skills vepanimas/skills "${repo_skills[@]}"
 
 # The official YouTrack skill ships with the JetBrains youtrack CLI. It installs globally by default.
