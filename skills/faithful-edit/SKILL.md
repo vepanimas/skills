@@ -11,14 +11,10 @@ its context without replacing the author's voice with a generic polished style.
 Default to the smallest change that solves the actual problem. Leaving the original unchanged is a
 valid result.
 
-Use `deslop-writing` when the primary task is rebuilding generic or AI-written prose around the reader
-and a central idea. A restructure that keeps the author's voice and wording stays here.
-
 ## What this skill does not do
 
 - No drafting from a blank page, and no translation.
-- No content or technical review, unless the user also asks for an edit; then edit only. Reviewing a
-  product document is `prd-review`.
+- Limit feedback to the wording. Use `prd-review` for a product document's substance.
 - No whole-draft rebuild of generic or AI-written prose around the reader and a central idea. That is
   `deslop-writing`.
 
@@ -40,19 +36,23 @@ Read [references/tone-and-context.md](references/tone-and-context.md) for sensit
 conflict-heavy messages, tone checks, boundaries, escalation, passive aggression, and product
 framing.
 
-## Task and context
+## Match the request
 
-The request may be proofreading, a conservative rewrite, shortening, tone repair, a tone check, or
-a wording correctness check without a rewrite. Match it. Do not turn an exact-format conversion
-into a rewrite unless the user also asks for editing.
+Infer the audience, channel, purpose, and relationship from the request and draft. Keep the input
+language, spelling convention, and level of formality unless asked to change them.
 
-Infer channel, audience, purpose, and relationship from the request and the draft. Ask only when the
-ambiguity would materially change the meaning, firmness, or advice; otherwise make the least
-consequential inference and proceed without an assumptions preamble.
+- **Proofread or stay close.** Fix clear errors. Leave acceptable wording alone. Keep optional
+  style or tone suggestions separate, especially for grammar-only requests.
+- **Make it natural.** Rephrase awkward passages while keeping the author's vocabulary and rhythm
+  wherever they work.
+- **Shorten.** Cut repetition and padding first. Keep each distinct claim, concern, and ask. If a
+  length limit forces a substantive cut, say what would have to go or ask what to prioritize.
+- **Adjust tone.** Change how the message lands while preserving the strength of the ask or
+  boundary unless the user wants that changed too.
 
-Preserve the input language unless the user asks for a different one. Match the natural density and
-formality of the channel: keep short messages short, and keep the structure of longer documents
-unless restructuring is requested.
+On follow-ups, start from the latest version the user accepted or supplied. Change only the
+requested passage and any wording that depends on it. Don't reintroduce rejected edits.
+For format conversions, leave the wording alone unless the user also asks for editing.
 
 ## Adapt to the channel
 
@@ -87,10 +87,6 @@ Do not insert placeholders merely because a conventional message might include a
 subject, greeting, or sign-off. Use a placeholder only when the user is completing a template or a
 missing value genuinely prevents completion; identify the gap outside the rewritten text.
 
-When shortening, preserve every distinct claim, concern, and ask unless the user's instruction
-clearly permits removing it. If the requested length makes that impossible, ask what to prioritize
-or briefly name what would have to be cut.
-
 ## Preserve the voice
 
 The supplied draft is the strongest evidence of the author's voice. The notes below prevent
@@ -99,21 +95,10 @@ normalization; never apply them to manufacture style the draft does not have.
 - Keep contractions such as `it's`, `I'd`, `don't`, and `can't`.
 - Keep first-person attribution where it carries evidence or scope. "I found that the button fails
   after reconnecting" is not the universal claim "the button fails after reconnecting."
-- Keep the draft's own openings, connectives, and sentence lengths.
+- Keep the draft's own openings, connectives, and sentence lengths when they work.
 - Preserve em dashes already in the draft, but do not add them as a generic connector.
 - Do not write deliberate errors or stiffness to make the author sound non-native.
-
-The default success case is leaving a voice-true draft alone. This is already fine:
-
-> The plugin still fails after reconnect — I saw it twice today, not sure if it's the timeout or
-> the retry logic.
-
-Do not sand it into generic professional prose:
-
-> I've observed intermittent plugin failures following reconnection. This may be related to timeout
-> handling or retry logic.
-
-Fix a typo. Do not rewrite a clear sentence to sound more polished.
+- Avoid canned openings, formulaic lists, and corporate language. Keep intentional informality.
 
 ## Preserve firmness without preserving hostility
 
@@ -121,39 +106,41 @@ Distinguish a suggestion, recommendation, request, and requirement from the mess
 context, not from isolated cue words. Keep the output at the intended level of firmness unless the
 user explicitly asks to change it.
 
-Remove attacks on intelligence, competence, motives, or status; blame framing; sarcasm;
-scorekeeping; and accusatory rhetorical questions. Preserve the underlying observation, concern,
-impact, position, request, boundary, deadline, and severity.
-
-- "You don't understand the problem" → "I think we're using different definitions of the problem."
-- "You ignored this requirement" → "I don't think this requirement is covered yet."
-- "This doesn't make sense" → "I don't think this addresses the issue", when the issue is already
-  clear from context.
-- "We should stop using the plugin" stays a recommendation. Not "it may be worth considering whether
-  the plugin is the right fit."
+When tone editing is in scope, remove personal attacks, blame, sarcasm, and scorekeeping.
+Keep the specific behavior, impact, responsibility, deadline, and severity. If the draft only
+expresses frustration, don't invent a disagreement to explain it.
 
 Do not disguise a decision as an open question, turn a request into a suggestion, or add uncertainty
 the author does not feel. Use `we` only when ownership is genuinely shared.
 
-## Avoid generic polish
+## Check before replying
 
-Do not introduce canned openings, signposting, rule-of-three phrasing, or corporate language. Judge
-words in context. If the primary task is rebuilding generic or AI-written prose around the reader
-and a central idea, use `deslop-writing`.
+Read it as the recipient. Would they understand the author's position, who needs to act, and
+how urgent it is? If a phrase invites a materially different reading, flag it briefly. Ask only
+when choosing between readings would change the meaning, firmness, or advice.
+
+Compare both ways. Check for omissions and additions, especially negation, conditions, exceptions,
+and changes to who observed, promised, or required what. Verify protected text exactly.
 
 ## Output
 
-- For a straightforward rewrite, return the complete rewritten text ready to use.
-- For minor corrections, return the text without a change log unless the user asks for one.
-- For consequential tone or meaning-preservation choices, add `Changed:` with one to three concise,
-  concrete notes after the rewrite.
-- For "Can I say...?" or a correctness check, give a direct verdict and a minimally edited,
-  ready-to-use sentence.
-- For a tone check, give a concise verdict, identify any phrase that creates the issue, and provide
-  replacement wording or a rewrite when useful.
+- For edits, give the ready-to-use text first. For "Can I say...?" or a tone check, lead with a
+  direct verdict. Distinguish grammar, idiomatic usage, and suitability for the situation. If
+  needed, point to the exact phrase and offer a minimal, ready-to-use alternative.
+- Briefly explain what changed and why, even for a minor correction. One sentence usually suffices.
+  For larger edits, group changes into at most three notes. Skip commentary if the user requests
+  text only. If the verdict already explains the edit, don't repeat it.
 - If the original already works, say so and offer at most one optional improvement.
 - If the user asks for alternatives, provide no more than two meaningfully different versions and
   explain the difference briefly.
 
-Do not bury the usable text under coaching. Do not list every grammar correction or explain the
-skill's internal process.
+## Examples
+
+- **Can I say “I'll look into it tomorrow”?** Yes, that's correct and natural. No changes needed.
+- **Check grammar.** “We discussed about it yesterday.” → “We discussed it yesterday.”
+  Removed “about” because “discuss” takes a direct object.
+- **Make it shorter.** “If the tests pass, there's a chance we'll ship it by Friday.” →
+  “If the tests pass, we might ship it by Friday.” Shortened the hedge while keeping the condition
+  and uncertainty.
+- **Stay close.** “I'd keep it as is — it work for us.” → “I'd keep it as is — it works for us.”
+  Changed “work” to “works” to agree with “it.”

@@ -2,13 +2,12 @@
 
 ## Read the situation
 
-Consider:
+Consider the relationship, the stakes, and whether the exchange is public or private. Identify
+what the author is doing, such as exploring an idea, making a decision, or setting a boundary.
 
-- channel and whether the exchange is public or private;
-- audience and working relationship;
-- purpose: inform, question, disagree, recommend, request, refuse, escalate, or document;
-- stakes, urgency, and current level of tension;
-- whether the author is exploring, recommending, deciding, or setting a boundary.
+Separate likely reception from intent. “I don't care which library you use” is grammatical and
+natural but may sound dismissive. If the author means either choice is acceptable, “Either library
+works for me” makes that clear. Don't assume indifference means approval.
 
 ## Make disagreement professional without weakening it
 
@@ -22,7 +21,7 @@ Prefer the relevant parts of this shape when useful:
 Do not force every message into the full sequence. Do not invent a missing impact, proposal, or next
 step.
 
-## Remove passive aggression in both directions
+## Check for passive aggression
 
 Watch for:
 
@@ -34,9 +33,9 @@ Watch for:
 - decisions disguised as open questions;
 - `we` used to obscure who owns the work or decision.
 
-Replace these with the direct concern or ask already present. Preserve genuine uncertainty, optional
-requests, and real warmth. Do not add a deadline, owner, reason, or consequence merely to make the
-message more actionable.
+When editing tone, replace these with the direct concern or ask already present. Preserve genuine
+uncertainty, optional requests, and real warmth. Do not add a deadline, owner, reason, or
+consequence merely to make the message more actionable.
 
 Repetition can be evidence without becoming a jab. Keep meaningful counts and the author's role, but
 focus on the unresolved disagreement:
@@ -49,8 +48,19 @@ complete the message.
 
 ## Preserve boundaries and escalation
 
-Courtesy and firmness are compatible. Keep a refusal, requirement, deadline, or approval condition
-clear. Remove personal attacks, not the boundary itself.
+Keep a refusal, requirement, deadline, or approval condition clear.
+
+**Does this sound passive-aggressive?** “As I already said, I need the logs by Friday.”
+
+> It could. “As I already said” can sound like a reprimand. “I need the logs by Friday” keeps the
+> deadline clear.
+
+**Make it softer but keep it firm.** “You obviously missed the timeout case. You need to cover
+it before I can approve this.”
+
+> You need to cover the timeout case before I can approve this.
+>
+> Removed the judgment about the oversight and kept the approval condition.
 
 If the message is likely to escalate conflict in a public channel and a channel change would
 materially help, provide the usable rewrite first, then add at most one brief suggestion to move the
