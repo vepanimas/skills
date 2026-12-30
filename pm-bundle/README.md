@@ -69,7 +69,7 @@ That writes `pm-bundle/dist/pm-bundle-claude-desktop.zip` and does not install a
 | Skill | Source | Use it for |
 |---|---|---|
 | `create-prd` | Huryn | A lean PRD. Unknowns stay marked as unknowns |
-| `prd-review` | this repo | Notes on an existing PRD: missing requirements, vague statements, contradictions |
+| `prd-review` | this repo | Review a PRD one issue at a time, compare alternatives, and agree on changes |
 | `outcome-roadmap` | Huryn | Rewrite a feature list as outcomes |
 | `epic-hypothesis` | Dean Peters | Frame an initiative as a bet that can be wrong |
 | `epic-breakdown-advisor` | Dean Peters | Split an item that is too big into vertical slices |

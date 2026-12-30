@@ -1,4 +1,4 @@
 interface:
   display_name: "PRD Review"
-  short_description: "Senior-PM feedback on a product document"
-  default_prompt: "Use $prd-review to read this product document with me. Point out missing requirements, vague statements, contradictions, and any idea worth considering that the document leaves out."
+  short_description: "Review a PRD with a senior PM one decision at a time"
+  default_prompt: "Use $prd-review to review this PRD with me one issue at a time, compare alternatives, and recommend changes."

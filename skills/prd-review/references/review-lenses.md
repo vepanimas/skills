@@ -1,30 +1,20 @@
-# What to look for
+# Review lenses
 
-Search with these. Report only what would change what gets built. Do not walk this list in the
-reply, and do not treat it as an output outline.
+Look for the decision a reader would have to guess. Use only the questions relevant to this draft.
 
-## Missing requirements
-
-- Who is this for, in what situation, and what are they trying to do?
-- What fails, slows down, or becomes risky today, and what do people do instead?
-- Is a request written as if it were the problem?
-- Which boundaries will readers assume: non-goals, teams, phases, first run, empty, or failure?
-- Where the document is specific enough that two teams could build different behavior, are the
-  actor, trigger, outcome, and failure stated?
-
-## Vague statements
-
-- Are `users`, `many`, `often`, `significant`, `fast`, `intuitive`, `reliable`, `seamless`,
-  `easy`, or `supported` doing work the document never defines?
-- Which exact words would make two capable teams implement different behavior?
-
-## Contradictions
-
-- Does the summary describe a different problem, scope, or result from the body?
-- Do the goals, non-goals, requirements, and success criteria disagree?
-- Is a constraint written as a user need, or a user need written as an implementation choice?
-
-## Outside the document
-
-Look for one specific idea the document is silent on that would change who it serves, the approach,
-or the scope. Do not brainstorm.
+- **Problem.** What fails, slows down, or becomes risky today? What do people do instead?
+  “Users want a wizard” reports a request. What evidence connects it to the cause of the problem?
+- **Audience.** Who encounters the problem, in what situation, and how often? Would the proposed
+  behavior help one group at another's expense?
+- **Outcome.** What should change for users and the business? Would the proposed measure improve
+  even if the user still failed at the task?
+- **Solution.** Which constraints are real, and which are design choices? Could a simpler approach
+  meet the same goal? Consider keeping the current behavior when the case for change is weak.
+- **Scope.** What must ship together? What can wait? Check the summary, goals, exclusions, and
+  release plan for conflicting promises.
+- **Behavior.** Pick a concrete case where two readers could disagree. Compare what each would
+  expect after the same trigger, including failure or recovery when relevant. Which words leave
+  room for both readings?
+- **Validation.** What would count as correct behavior in that case? Separately, what observable
+  result would show that the feature solved the problem? Check whether the team can obtain that
+  evidence in time to make the next decision.

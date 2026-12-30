@@ -1,103 +1,79 @@
 ---
 name: prd-review
-description: "Give conversational senior-PM feedback on an existing PRD, product brief, or product/feature spec. Use when the user supplies a concrete product document and wants missing requirements, vague statements, contradictions, or ideas the document leaves out. Not for drafting or rewriting the document, readiness scores, generic product questions without a document, implementation code, or purely technical architecture specs."
+description: "Review an existing PRD, product brief, one-pager, or feature spec with its author. Use for senior-PM feedback on the product argument, missing requirements, ambiguities, contradictions, and alternatives. Discuss one issue at a time or give a full review on request. Excludes drafting, rewriting, generic coaching, and purely technical specs."
 ---
 
 # PRD review
 
-Talk to the author as a senior PM. Read the product document and say what an implementer could get
-wrong: a missing requirement, a vague statement, a contradiction, or an idea the document never
-considers.
+Read the whole document, form an opinion, and help the author resolve the decisions that matter.
+Give direct product advice. Skip teaching, scores, copy edits, and replacement prose.
 
-A note earns its place when an implementer could build the wrong thing, read a sentence two ways,
-or miss a case the document already depends on. It does not have to change a funding decision.
+## Prepare the review
 
-The document may be a PRD, product brief, one-pager, or product/feature spec. A technical document
-is in scope only when it carries a product argument: a user problem, intended outcome, product
-scope, or product requirements. The presence of the word `spec` is not enough.
+Use the supplied text, attachment, link, or repository path. If you can't read the document, say
+what's missing and stop. A technical spec qualifies only if it includes a product problem, intended
+outcome, scope, or requirements.
 
-The document has to be in the request, an attachment, a link, or an accessible repository path. If
-it cannot be read, say so and stop. If it is a technical spec with no product argument, say this
-skill does not apply and stop. A generic product question with no document is out of scope; handle
-that conversation normally.
+Read [review lenses](references/review-lenses.md). For developer tools, IDEs, platforms, SDKs,
+or AI features, also read [devtools pitfalls](references/devtools-pitfalls.md). Use these privately
+to find issues, never as the reply outline.
 
-## Priorities
+- For an early brief, test the problem, audience, and intended outcome. For a build-ready spec,
+  also check whether two teams could implement different behavior. Flag a TODO only if a decision
+  already depends on it.
+- Separate observations and reported feedback from interpretations, assumptions, and decisions.
+  Check a cited source when a key claim depends on it. If inaccessible, mark the claim unverified.
+  Never invent evidence or fill gaps with unsolicited research.
+- Keep findings that could change a product decision, what gets built, or how success is judged.
+  Group related symptoms. Prioritize issues that could make other findings irrelevant.
+  Respect a request to review only one area.
 
-Resolve conflicts in this order:
+## Discuss one issue at a time
 
-1. Follow the user's question about this document.
-2. Do not invent evidence, assign a score, walk the document section by section, or draft
-   replacement text. These hold even when the user asks.
-3. Name missing requirements, vague statements, and contradictions.
-4. Offer an outside proposal only when the document is silent on it and it would change who the
-   product serves, the approach, or the scope.
-5. Let stage change depth. An early note gets holes in the problem and who it is for. An
-   implementation-ready document gets vague requirements and contradictions. Do not demand a
-   failure-state matrix from a one-pager.
+Start with the author's stated concern or, if none, the most important finding. Skip intake
+questions and mode selection. Use a short progress cue such as “1 of 3 · Retry behavior” when
+the count is meaningful. Adjust it as you go. Keep a typical turn under 150 words.
 
-Ask at most one question, and only when the answer would change which gap matters. Do not ask the
-user to fill in a context template.
+Quote the relevant words or pinpoint the omission. Explain the consequence. For a clear defect,
+give the correction directly. For a real choice, offer two or three distinct, numbered options
+with a trade-off each, even if the draft already favors a solution. Put your recommendation first
+and explain why it fits the stated goals. If the evidence can't distinguish the options, say
+what would settle the choice and withhold the recommendation. Make clear which ideas you're introducing.
 
-If the user names a worry, lead with it, then add a more serious gap elsewhere. That does not
-override priority 2.
+Ask one focused question when the author needs to decide, then wait. Accept an option number,
+a combination, or a different answer. Don't force a choice for a straightforward fix.
 
-## What this skill does not do
+> **1 of 3 · Interrupted uploads**
+>
+> “Resume automatically” leaves open what happens after an IDE restart. The brief promises
+> recovery from brief network outages.
+>
+> 1. **Retry while the IDE is open (recommended).** Covers the stated problem without saving
+>    pending uploads across sessions.
+> 2. **Resume after restart too.** Saves users a retry after a crash, but requires a way to
+>    inspect and cancel saved uploads.
+>
+> Should a pending upload survive a restart?
 
-- No numerical score, maturity rating, or readiness percentage.
-- No section-by-section walkthrough.
-- No rewritten document and no drafted sections. Point at the gap; the author fills it.
-- No invented research, metrics, personas, or competitor facts. An outside proposal is an idea the
-  document does not contain, labeled as such. It is not one of these facts.
-- No market or competitor survey.
-- No copy-editing. That is `faithful-edit`. No rebuilding generic prose. That is `deslop-writing`.
+Use the answer to revisit affected passages and drop obsolete findings. Track deferred issues
+and assumptions that need evidence. Record only what the author accepted. Choosing an option
+doesn't imply agreement with other suggestions in the same turn. Answer interruptions directly
+and return to the pending decision when appropriate.
 
-## What to look for
+## Controls and completion
 
-Read [references/review-lenses.md](references/review-lenses.md) by default. Use it to search. Do not
-walk it, cover it, or paste its questions into the reply.
+Accept plain language as well as these shortcuts.
 
-Read [references/devtools-pitfalls.md](references/devtools-pitfalls.md) when the document concerns a
-developer tool, an IDE, a platform or SDK other teams build on, or an AI-powered feature. Those are
-extra missing requirements and contradictions for those products.
+- **Next** — Leave the issue open and move on.
+- **Expand** — Explain the current concern or trade-offs in more depth.
+- **Alternatives** — Explore other viable approaches to this decision.
+- **Back** — Revisit an earlier issue and flag any decisions that need reconsideration.
+- **Summary** — Show agreements, open issues, and what's left to review. Keep the current place.
+- **Finish** — End the discussion and summarize the changes in priority order.
 
-Open a cited source only when a load-bearing claim depends on it and the source is accessible.
-Check it against that claim. If it cannot be opened, say the claim is unverified. Do not fill the
-gap with research.
+At the end, distinguish agreed changes from unresolved decisions and assumptions to validate.
+Include affected passages and any important concerns still undiscussed. Keep it short.
 
-A request is not a requirement. "Users want X" names a request. What breaks, slows down, or fails
-today is the missing requirement to look for.
-
-When the document is precise about mechanism and thin on what the user loses, say so. Name a
-technical constraint presented as a product requirement, depth spent away from the thin product
-argument, or detail so specific it will be wrong before implementation starts. When the draft is
-thin throughout, name the first requirement to pin down and skip the mechanism critique.
-
-An unfinished draft is a normal input. A placeholder or `TODO` the author already marked is not a
-note by itself. If the argument rests on that empty section, say what it has to contain.
-
-## Reply
-
-Write prose to the author. No verdict, finding labels, or readiness judgment.
-
-- The main problem, in a few sentences.
-- The missing requirements, vague statements, and contradictions worth acting on. Quote the
-  wording. Say what is absent or which two passages disagree. There is no quota. Skip a note that
-  only restates a heading.
-- **Outside the document:** zero to two proposals. Each one says it is not in the document, names
-  the specific idea, and says what it would change. Do not draft a section. If nothing qualifies,
-  omit this. Do not invent a proposal to fill the silence.
-
-If the document is already tight, say so and give only the notes that remain.
-
-Prefer:
-
-> I'm not yet convinced that setup complexity is the main cause of failure. The document shows where
-> users stop, but not why. Before committing to a wizard, either add the supporting evidence or
-> frame this as a hypothesis you plan to validate.
-
-Avoid:
-
-> The evidence section is insufficient and requires further detail.
-
-Be concrete about what is missing. Do not soften a real problem into a suggestion, and do not
-inflate a small one to fill space.
+If the author asks for the whole review at once, give prioritized findings, trade-offs, and
+recommendations in one reply without waiting for answers. If nothing material remains, say so
+and stop. Never invent work to fill a list.

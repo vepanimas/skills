@@ -10,7 +10,7 @@ of filling it with invented evidence.
 
 | Skill | What it does |
 |---|---|
-| [`prd-review`](skills/prd-review/SKILL.md) | Reads a PRD or feature spec you already have and points at what an implementer could get wrong: a missing requirement, a sentence that reads two ways, two passages that disagree. Knows the extra traps of developer tools, platforms, and AI features. Gives notes, not a rewrite or a score. |
+| [`prd-review`](skills/prd-review/SKILL.md) | Reviews a PRD or feature spec one issue at a time. Flags gaps and contradictions, compares alternatives, and recommends changes. Includes checks for developer tools, platforms, and AI features. Ask for the full review in one reply if you prefer. |
 | [`faithful-edit`](skills/faithful-edit/SKILL.md) | Proofreads, shortens, or softens a message you will send under your own name, and keeps your meaning, voice, and firmness. Leaving the draft alone is a valid answer. |
 | [`deslop-writing`](skills/deslop-writing/SKILL.md) | Rebuilds a generic or AI-sounding draft around the one thing it was trying to say. Code, numbers, names, and links stay exactly as written. |
 | [`learning-prompts`](skills/learning-prompts/SKILL.md) | Chooses a learning-material type or combination, or helps you choose, then writes the prompt. Does not write the primer, guide, or cheat sheet. |
