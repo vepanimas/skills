@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Mentor"
+  short_description: "Think through a product decision one question at a time"
+  default_prompt: "Use $product-mentor to help me work through this product decision one question at a time."

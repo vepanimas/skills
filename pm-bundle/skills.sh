@@ -50,4 +50,5 @@ huryn_skills=(
 repo_skills=(
   prd-review
   learning-prompts
+  product-mentor
 )
