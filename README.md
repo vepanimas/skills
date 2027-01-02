@@ -15,6 +15,7 @@ of filling it with invented evidence.
 | [`deslop-writing`](skills/deslop-writing/SKILL.md) | Rebuilds a generic or AI-sounding draft around the one thing it was trying to say. Code, numbers, names, and links stay exactly as written. |
 | [`learning-prompts`](skills/learning-prompts/SKILL.md) | Chooses a learning-material type or combination, or helps you choose, then writes the prompt. Does not write the primer, guide, or cheat sheet. |
 | [`product-mentor`](skills/product-mentor/SKILL.md) | Helps you work through a product decision one question at a time. Use `Reflect` to examine how you reasoned or `Practice` to try the same reasoning on a new case. |
+| [`mac-cleanup`](skills/mac-cleanup/SKILL.md) | Reviews Mac disk usage, ranks cleanup options by likely savings and rebuild cost, and verifies each approved cleanup phase. |
 
 ## Install
 

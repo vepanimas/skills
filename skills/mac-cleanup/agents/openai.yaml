@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mac Cleanup"
+  short_description: "Audit Mac disk usage and reclaim space in approved stages"
+  default_prompt: "Use $mac-cleanup to review disk usage on this Mac and propose a cleanup plan before changing anything."
